@@ -67,7 +67,7 @@
     "check:config-drift": "node scripts/check-config-drift.mjs tsconfig.base.json=config/tsconfig.base.json scripts/check-config-drift.mjs=config/check-config-drift.mjs"
   },
   "devDependencies": {
-    "sass": "^1.77.0",
+    "sass": "^2.1.0",
     "typescript": "^7.0.2",
     "vite": "^8.2.2"
   },

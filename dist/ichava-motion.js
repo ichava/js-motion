@@ -602,7 +602,7 @@ var IchavaMotion = (function() {
 						keyframes: f.kf(v.a),
 						base: Math.round(f.base * v.d),
 						direction: v.r ? "reverse" : "normal",
-						iterations: f.once ? 1 : 1e400,
+						iterations: f.once ? 1 : Infinity,
 						once: !!f.once,
 						origin: f.origin,
 						domOnly: !!f.domOnly,
@@ -766,8 +766,8 @@ var IchavaMotion = (function() {
 			var speed = opts.speed != null ? opts.speed : CONFIG.defaults.speed || 1;
 			var base = spec.duration != null ? spec.duration : spec.base;
 			var duration = opts.duration != null ? opts.duration : Math.max(80, (base || 1e3) / Math.max(.1, speed));
-			var iterations = opts.iterations != null ? opts.iterations : spec.iterations != null ? spec.iterations : CONFIG.defaults.iterations != null ? CONFIG.defaults.iterations : 1e400;
-			if (iterations === "infinite") iterations = 1e400;
+			var iterations = opts.iterations != null ? opts.iterations : spec.iterations != null ? spec.iterations : CONFIG.defaults.iterations != null ? CONFIG.defaults.iterations : Infinity;
+			if (iterations === "infinite") iterations = Infinity;
 			var dir = opts.direction || spec.direction || CONFIG.defaults.direction || "normal";
 			return {
 				duration,
@@ -775,7 +775,7 @@ var IchavaMotion = (function() {
 				delay: (opts.delay != null ? opts.delay : CONFIG.defaults.delay || 0) + (extraDelay || 0),
 				direction: dir === "reverse" ? "reverse" : dir === "alternate" ? "alternate" : "normal",
 				iterations,
-				fill: iterations === 1e400 ? "none" : "forwards"
+				fill: iterations === Infinity ? "none" : "forwards"
 			};
 		}
 		function playSpec(el, spec, opts) {
@@ -907,14 +907,14 @@ var IchavaMotion = (function() {
 			var d = el.dataset;
 			var o = {};
 			var x;
-			if (d.motionSpeed && (x = num("data-motion-speed", d.motionSpeed, void 0, -1e400, 1e400)) !== void 0) o.speed = x;
-			if (d.motionDuration && (x = num("data-motion-duration", d.motionDuration, void 0, 0, 1e400)) !== void 0) o.duration = x;
+			if (d.motionSpeed && (x = num("data-motion-speed", d.motionSpeed, void 0, -Infinity, Infinity)) !== void 0) o.speed = x;
+			if (d.motionDuration && (x = num("data-motion-duration", d.motionDuration, void 0, 0, Infinity)) !== void 0) o.duration = x;
 			if (d.motionEasing) o.easing = d.motionEasing;
 			if (d.motionDelay && (x = num("data-motion-delay", d.motionDelay, void 0, -F, F)) !== void 0) o.delay = x;
 			if (d.motionDirection) o.direction = d.motionDirection;
 			if (d.motionIterations) {
-				if (d.motionIterations === "infinite") o.iterations = 1e400;
-				else if ((x = num("data-motion-iterations", d.motionIterations, void 0, 0, 1e400)) !== void 0) o.iterations = x;
+				if (d.motionIterations === "infinite") o.iterations = Infinity;
+				else if ((x = num("data-motion-iterations", d.motionIterations, void 0, 0, Infinity)) !== void 0) o.iterations = x;
 			}
 			if (d.motionStagger && (x = num("data-motion-stagger", d.motionStagger, void 0, -F, F)) !== void 0) o.stagger = x;
 			return o;
@@ -948,7 +948,7 @@ var IchavaMotion = (function() {
 				});
 			});
 			if (trigger === "load") start();
-			else if (trigger === "loop") start({ iterations: 1e400 });
+			else if (trigger === "loop") start({ iterations: Infinity });
 			else if (trigger === "hover") {
 				on("mouseenter", function() {
 					start();
@@ -1059,7 +1059,7 @@ var IchavaMotion = (function() {
 			playSpec,
 			fromJSON: function(el, def, opts) {
 				opts = opts || {};
-				if (opts.trigger === "loop") opts.iterations = 1e400;
+				if (opts.trigger === "loop") opts.iterations = Infinity;
 				return playSpec(el, def, opts);
 			},
 			auto,
@@ -1091,7 +1091,7 @@ var IchavaMotion = (function() {
 					id,
 					keyframes: [],
 					base: 1e3,
-					iterations: 1e400,
+					iterations: Infinity,
 					direction: "normal"
 				}, spec);
 				return this;
